@@ -6,7 +6,7 @@
   home.homeDirectory = "/Users/kirk"; # Linux: "/home/kirk"
 
   # REQUIRED
-  home.stateVersion = "24.05"; # pick the release when you start using Home Manager
+  home.stateVersion = "26.05"; # pick the release when you start using Home Manager
 
   programs.home-manager.enable = true;
 
@@ -35,7 +35,7 @@
     ffmpeg
     glfw
     cmake
-    halide
+    #halide
     cli11
     nodejs
     imagemagick
@@ -156,7 +156,6 @@
     ".vimrc".text = ''
       set number
       syntax on
-      set expandtab shiftwidth=2 softtabstop=2
     '';
 
     # Example: ~/.hushlogin to suppress “Last login” message
