@@ -119,6 +119,8 @@
       # Custom shell aliases
       alias ll="ls -lah"
       alias gs="git status"
+      alias llm="llama-cli -hf Qwen/Qwen2.5-Coder-32B-Instruct-GGUF:Q2_K -sys 'You are a helpful assistant with years of experience as a SWE. Respond in as concise a manner as possible'"
+      alias subl="$HOME/Applications/Sublime\ Text.app/Contents/MacOS/sublime_text --new-window"
 
       # Custom prompt
       # PROMPT="%F{cyan}%n@%m%f:%F{yellow}%~%f$ "
@@ -156,6 +158,10 @@
     ".vimrc".text = ''
       set number
       syntax on
+      set noexpandtab
+      set tabstop=4
+      set shiftwidth=4
+      set softtabstop=4
     '';
 
     # Example: ~/.hushlogin to suppress “Last login” message
