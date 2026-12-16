@@ -23,7 +23,6 @@
     htop
     wget
     tmux
-    firefox
     audacity
     gnuplot
     spotify
@@ -84,6 +83,10 @@
     mkdir -p "$HOME/repos"
   '';
 
+  home.activation.createLocalBin = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    mkdir -p "$HOME/.local/bin"
+  '';
+
   home.activation.generateSSHKey = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     KEYFILE="$HOME/.ssh/id_ed25519"
     if [ ! -f "$KEYFILE" ]; then
@@ -118,14 +121,16 @@
     initContent = ''
       # Custom shell aliases
       alias ll="ls -lah"
-      alias gs="git status"
       alias llm="llama-cli -hf Qwen/Qwen2.5-Coder-32B-Instruct-GGUF:Q2_K -sys 'You are a helpful assistant with years of experience as a SWE. Respond in as concise a manner as possible'"
       alias subl="$HOME/Applications/Sublime\ Text.app/Contents/MacOS/sublime_text --new-window"
+      # Git aliases
+      alias gs="git status"
+      alias gch="git checkout"
 
       # Custom prompt
       # PROMPT="%F{cyan}%n@%m%f:%F{yellow}%~%f$ "
 
-      export PATH="$HOME/.local/bin:$PATH"
+      export PATH="$HOME/.local/bin:$HOME/repos/locbench/build-host/bin:$PATH"
 
       # avoid macOS updates to destroy nix
       if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
